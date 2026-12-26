@@ -1,92 +1,55 @@
-# My-Tableau-Dashboard-projects
+# My Tableau dashboard projects
 
-<li>This repository contains my creativity of dashboard creation using tableau.</li>
-<li>Tableau is one of the powerful data business intellignce & visualization tool.</li>
-<li>It is easy to learn and contains very user friendly interface. </li>
+Three business intelligence dashboards I built in Tableau, each from a set of requirements.
+You can open them all on my [Tableau Public profile](https://public.tableau.com/app/profile/abdul.majeed.mohammed.fathir).
 
+| Dashboard | Data | Folder |
+| --- | --- | --- |
+| Walmart retail sales analysis | 8,399 orders, 2012–2015 | [Walmart Retail sales Analysis Dashboard](Walmart%20Retail%20sales%20Analysis%20Dashboard) |
+| Superstore sales analysis | Sales for FY 2020–21 | [superstore sales analysis dashboard](superstore%20sales%20analysis%20dashboard) |
+| COVID-19 dashboard | WHO daily cases and deaths | [covid19 dashboard](covid19%20dashboard) |
 
-<pre>
-  1. Walmart retail sales analysis based on client requirement 
-  2.Super retail sales data analysis
-  3.Covid-19 Live dashboard
-  4.upcoming project loading.................           
-  </pre>
-  
-  View all my Tableau-Projects Dashboards on my Tableau Public Profile link -
-  https://public.tableau.com/app/profile/abdul.majeed.mohammed.fathir
-  
-  ## Screenshots
+## 1. Walmart retail sales analysis
 
-### 1.  Walmart retails transaction sales analysis
-  #### Requirements
-<pre>
-1.Show averege profits
-2.Show averege sales
-3.Show averege discount
-4.In which age company get more averege profit
-5.Distribution of averege profits and loss by states
-6.Averege yearly profit by region
+Built for a client brief. The dashboard shows:
 
-</pre>
-#### Screenshot
-<img src="https://github.com/FathirAMM/My-Tableau-Dashboard-projects/blob/main/Walmart%20Retail%20sales%20Analysis%20Dashboard/Dashboaed%20updated.png" />
-  
+1. Average profit
+2. Average sales
+3. Average discount
+4. Which customer age group brings the most average profit
+5. Average profit and loss by state, on a map
+6. Average yearly profit by region
 
+![Walmart retail sales dashboard](Walmart%20Retail%20sales%20Analysis%20Dashboard/Dashboaed%20updated.png)
 
+## 2. Superstore sales analysis
 
-### 2.  Super store sales data analysis
-  #### Requirements
-<pre>
-1.Show Total sales by states
-2.Show Total sales by months
-3.Show Total sales by ages
-4.Show Total sales by region
-5.Show category by gender
+The dashboard shows total sales by state, by month, by age and by region, and product category by gender.
+Data source: [sales_06_FY2020-21.csv](https://github.com/stanley-george-joseph/Customer-Analysis-Tableau/blob/main/sales_06_FY2020-21.csv.zip).
 
+![Superstore sales dashboard](superstore%20sales%20analysis%20dashboard/Screenshot%20%2862%29.png)
 
-</pre>
-#### Screenshot
-<img src="https://github.com/FathirAMM/My-Tableau-Dashboard-projects/blob/main/superstore%20sales%20analysis%20dashboard/Screenshot%20(62).png" />
-  
+## 3. COVID-19 dashboard
 
+1. Pick a country and year from the filters.
+2. The dashboard then shows weekly confirmed cases and deaths for that country.
+3. Pick one or more years to see the top 10 countries by cases and by deaths.
 
+![COVID-19 dashboard](covid19%20dashboard/Screenshotupdated.png)
 
+## Open the workbooks
 
-### 3.  Covid-19 Live dashboards
-  #### Requirements
-<pre>
-1.Able to choose a country and year from filter list
-2.When choose a country and relevent year dashboard need to  automatically generate weekly comfirmed and death counts.
-3.When choose year or years dashboard need to generate top 10 countries based on confirmed and death counts
+The `.twbx` files open in the free [Tableau Public](https://www.tableau.com/products/public/download) or [Tableau Reader](https://www.tableau.com/products/reader) apps. Each folder also has an `.html` page that embeds the live dashboard from Tableau Public.
 
-</pre>
-#### Screenshot
-<img src="https://github.com/FathirAMM/My-Tableau-Dashboard-projects/blob/main/covid19%20dashboard/Screenshotupdated.png" />
-  
+## Check the numbers in Python
 
+`python/dashboard_numbers.py` rebuilds the main numbers from the same data with pandas, so you can check a dashboard without Tableau.
 
+```bash
+pip install -r python/requirements.txt
+python python/dashboard_numbers.py walmart
+python python/dashboard_numbers.py covid --country "Sri Lanka" --year 2021
+python -m unittest discover -s python/tests
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+From the Walmart data: average profit is $181.18, average sales $1,775.88 and average discount 5%.
